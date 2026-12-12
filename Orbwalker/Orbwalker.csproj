@@ -2,7 +2,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
         <Authors>Puni.sh</Authors>
-        <Version>1.0.1.12</Version>
+        <Version>1.0.1.1100</Version>
     </PropertyGroup>
 
     <PropertyGroup>
@@ -25,7 +25,7 @@
     </PropertyGroup>
 
     <PropertyGroup>
-        <DalamudLibPath>$(MSBuildThisFileDirectory)..\..\..\TC_ok\_dalamud_api13\</DalamudLibPath>
+        <DalamudLibPath>$(MSBuildThisFileDirectory)..\..\..\ref\_dalamud_api13\</DalamudLibPath>
     </PropertyGroup>
 
     <ItemGroup>
