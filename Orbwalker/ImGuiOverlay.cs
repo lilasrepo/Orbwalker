@@ -55,7 +55,7 @@ internal class ImGuiOverlay : Window
 
             if (ImGui.IsItemHovered())
             {
-                ImGui.SetTooltip(slidecastActive ? "Slidecast Mode (Active)" : "Slidecast Mode (Click to enable)");
+                ImGui.SetTooltip(slidecastActive ? TcLoc.T("Slidecast Mode (Active)") : TcLoc.T("Slidecast Mode (Click to enable)"));
             }
 
             if (!C.DisplayVertical)
@@ -82,7 +82,7 @@ internal class ImGuiOverlay : Window
 
             if (ImGui.IsItemHovered())
             {
-                ImGui.SetTooltip(lockActive ? "Lock Movement (Active)" : "Lock Movement (Click to enable)");
+                ImGui.SetTooltip(lockActive ? TcLoc.T("Lock Movement (Active)") : TcLoc.T("Lock Movement (Click to enable)"));
             }
 
             if (!C.DisplayVertical)
@@ -108,7 +108,7 @@ internal class ImGuiOverlay : Window
 
             if (ImGui.IsItemHovered())
             {
-                ImGui.SetTooltip(disabledActive ? "Plugin Disabled (Click to enable)" : "Plugin Enabled (Click to disable)");
+                ImGui.SetTooltip(disabledActive ? TcLoc.T("Plugin Disabled (Click to enable)") : TcLoc.T("Plugin Enabled (Click to disable)"));
             }
         }
 

@@ -17,11 +17,11 @@ internal static unsafe class UI
     internal static void Draw()
     {
         ImGuiEx.EzTabBar("Default",
-            ("Settings", Settings, null, true),
-            ("Classes/Jobs", Jobs, null, true),
-            ("Extras", Extras, null, true),
-            ("About", () => AboutTab.Draw(P.Name), null, true),
-            ("Debug".NullWhenFalse(C.Debug), Debug, ImGuiColors.DalamudGrey3, true),
+            (TcLoc.L("Settings"), Settings, null, true),
+            (TcLoc.L("Classes/Jobs"), Jobs, null, true),
+            (TcLoc.L("Extras"), Extras, null, true),
+            (TcLoc.L("About"), () => AboutTab.Draw(P.Name), null, true),
+            (TcLoc.L("Debug").NullWhenFalse(C.Debug), Debug, ImGuiColors.DalamudGrey3, true),
             InternalLog.ImGuiTab(C.Debug)
         );
     }
@@ -49,91 +49,91 @@ internal static unsafe class UI
         }
         ImGui.SetCursorPos(cur);
 
-        if (ImGui.Checkbox($"Enable Orbwalker", ref C.Enabled))
+        if (ImGui.Checkbox(TcLoc.L($"Enable Orbwalker"), ref C.Enabled))
         {
             P.Memory.EnableDisableBuffer();
         }
-        ImGui.Checkbox("Controller Mode", ref C.ControllerMode);
-        ImGuiComponents.HelpMarker($"Enable this to configure Controller specific options instead.");
+        ImGui.Checkbox(TcLoc.L("Controller Mode"), ref C.ControllerMode);
+        ImGuiComponents.HelpMarker(TcLoc.T($"Enable this to configure Controller specific options instead."));
         ImGui.Separator();
 
         #region Movement
-        ImGui.TextColored(ImGui.ColorConvertU32ToFloat4(0xFFFFDCEB), $"Movement");
+        ImGui.TextColored(ImGui.ColorConvertU32ToFloat4(0xFFFFDCEB), TcLoc.T($"Movement"));
         ImGuiGroup.BeginGroupBox();
-        ImGuiEx.Text($"Slidecast Window Calibration");
+        ImGuiEx.Text(TcLoc.T($"Slidecast Window Calibration"));
         ImGuiComponents.HelpMarker(
-            "Switch between automatic slidecast window calibration or manually setting a value.\n\n" +
-            "\"Automatic\" mode is fully reliable, but will always result in smaller slidecast windows. You may also need to manually configure based on current spell speed or network latency."
+            TcLoc.T("Switch between automatic slidecast window calibration or manually setting a value.\n\n" +
+            "\"Automatic\" mode is fully reliable, but will always result in smaller slidecast windows. You may also need to manually configure based on current spell speed or network latency.")
             );
         Spacing(!C.IsSlideAuto);
-        ImGuiEx.RadioButtonBool("Automatic", "Manual", ref C.IsSlideAuto, true);
+        ImGuiEx.RadioButtonBool(TcLoc.L("Automatic"), TcLoc.L("Manual"), ref C.IsSlideAuto, true);
         if (!C.IsSlideAuto)
         {
             Spacing();
             ImGui.SetNextItemWidth(200f);
-            ImGui.SliderFloat("Unlock at, s", ref C.Threshold, 0.1f, 1f);
+            ImGui.SliderFloat(TcLoc.L("Unlock at, s"), ref C.Threshold, 0.1f, 1f);
         }
         ImGui.Spacing();
         ImGui.Separator();
         ImGui.Spacing();
-        ImGuiEx.Text($"Orbwalking Mode");
+        ImGuiEx.Text(TcLoc.T($"Orbwalking Mode"));
         ImGuiComponents.HelpMarker(
-            "Switch between two available Orbwalking modes:\n\n " +
+            TcLoc.T("Switch between two available Orbwalking modes:\n\n " +
             "\"Slidecast\" mode is the default and simply prevents player movement until the slidecast window is available, locking movement again to begin the next cast. You must be stationary for the first cast in most cases. \n\n" +
-            "\"Slidelock\" mode on the otherhand permanently locks the player from moving while in combat and only allows for movement during the slidecast window. The movement release key is the only way to enable movement when this mode is used."
+            "\"Slidelock\" mode on the otherhand permanently locks the player from moving while in combat and only allows for movement during the slidecast window. The movement release key is the only way to enable movement when this mode is used.")
             );
         Spacing();
-        if (ImGui.RadioButton("Slidecast", !C.ForceStopMoveCombat))
+        if (ImGui.RadioButton(TcLoc.L("Slidecast"), !C.ForceStopMoveCombat))
         {
             C.ForceStopMoveCombat = false;
         }
         ImGui.SameLine();
-        if (ImGui.RadioButton("Slidelock", C.ForceStopMoveCombat))
+        if (ImGui.RadioButton(TcLoc.L("Slidelock"), C.ForceStopMoveCombat))
         {
             C.ForceStopMoveCombat = true;
         }
         ImGui.Spacing();
         ImGui.Separator();
         ImGui.Spacing();
-        if (ImGui.Checkbox($"Buffer Initial Cast", ref C.Buffer))
+        if (ImGui.Checkbox(TcLoc.L($"Buffer Initial Cast"), ref C.Buffer))
         {
             P.Memory.EnableDisableBuffer();
         }
-        ImGuiComponents.HelpMarker($"Removes the requirement for the player to be stationary when channeling the first cast by buffering it until movement is halted. This setting may cause strange behavior with plugins such as Redirect or ReAction, or prevent their options from working at all, be warned!");
+        ImGuiComponents.HelpMarker(TcLoc.T($"Removes the requirement for the player to be stationary when channeling the first cast by buffering it until movement is halted. This setting may cause strange behavior with plugins such as Redirect or ReAction, or prevent their options from working at all, be warned!"));
         ImGui.Spacing();
         ImGui.Separator();
         ImGui.Spacing();
-        ImGui.Checkbox($"Block All Movement", ref C.BlockAllMovement);
-        ImGuiComponents.HelpMarker("Blocks all movement when holding down a specified key.");
+        ImGui.Checkbox(TcLoc.L($"Block All Movement"), ref C.BlockAllMovement);
+        ImGuiComponents.HelpMarker(TcLoc.T("Blocks all movement when holding down a specified key."));
         if (C.BlockAllMovement)
         {
             if (C.ControllerMode)
-                DrawKeybind("Block Movement Button", ref C.BlockButton);
+                DrawKeybind(TcLoc.T("Block Movement Button"), ref C.BlockButton);
             else
-                DrawKeybind("Block Movement Key", ref C.BlockKey);
-            ImGuiComponents.HelpMarker("Bind a key to fully block any character movement.");
+                DrawKeybind(TcLoc.T("Block Movement Key"), ref C.BlockKey);
+            ImGuiComponents.HelpMarker(TcLoc.T("Bind a key to fully block any character movement."));
         }
         ImGui.Spacing();
         ImGui.Separator();
         ImGui.Spacing();
         if (C.ControllerMode)
-            DrawKeybind("Movement Release Button", ref C.ReleaseButton);
+            DrawKeybind(TcLoc.T("Movement Release Button"), ref C.ReleaseButton);
         else
-            DrawKeybind("Movement Release Key", ref C.ReleaseKey);
-        ImGuiComponents.HelpMarker("Bind a key to instantly unlock player movement and cancel any channeling cast. Note that movement is only enabled whilst the key is held, therefore a mouse button is recommended.");
-        ImGui.Checkbox($"Permanently Release", ref C.UnlockPermanently);
-        ImGuiComponents.HelpMarker("Releases player movement - used primarily by the release key setting above.");
-        ImGuiEx.Text($"Release Key Mode:");
-        ImGuiComponents.HelpMarker("Switches the movement release key from needing to be held, to becoming a toggle.");
+            DrawKeybind(TcLoc.T("Movement Release Key"), ref C.ReleaseKey);
+        ImGuiComponents.HelpMarker(TcLoc.T("Bind a key to instantly unlock player movement and cancel any channeling cast. Note that movement is only enabled whilst the key is held, therefore a mouse button is recommended."));
+        ImGui.Checkbox(TcLoc.L($"Permanently Release"), ref C.UnlockPermanently);
+        ImGuiComponents.HelpMarker(TcLoc.T("Releases player movement - used primarily by the release key setting above."));
+        ImGuiEx.Text(TcLoc.T($"Release Key Mode:"));
+        ImGuiComponents.HelpMarker(TcLoc.T("Switches the movement release key from needing to be held, to becoming a toggle."));
         Spacing();
-        ImGuiEx.RadioButtonBool("Hold", "Toggle", ref C.IsHoldToRelease, true);
+        ImGuiEx.RadioButtonBool(TcLoc.L("Hold"), TcLoc.L("Toggle"), ref C.IsHoldToRelease, true);
         if (!C.ControllerMode)
         {
             ImGui.Separator();
             ImGui.Spacing();
-            ImGui.Checkbox($"Enable Mouse Button Release", ref C.DisableMouseDisabling);
-            ImGuiComponents.HelpMarker("Allows emergency movement via holding down MB1 and MB2 simultaneously.");
-            ImGuiEx.TextV($"Movement keys:");
+            ImGui.Checkbox(TcLoc.L($"Enable Mouse Button Release"), ref C.DisableMouseDisabling);
+            ImGuiComponents.HelpMarker(TcLoc.T("Allows emergency movement via holding down MB1 and MB2 simultaneously."));
+            ImGuiEx.TextV(TcLoc.T($"Movement keys:"));
             ImGui.SameLine();
             ImGuiEx.SetNextItemWidth(0.8f);
             if (ImGui.BeginCombo($"##movekeys", $"{C.MoveKeys.Print()}"))
@@ -149,7 +149,7 @@ internal static unsafe class UI
         ImGui.Separator();
         ImGui.Spacing();
         ImGui.PushItemWidth(300);
-        ImGuiEx.TextV($"Ground Targeting Hold (seconds):");
+        ImGuiEx.TextV(TcLoc.T($"Ground Targeting Hold (seconds):"));
         ImGui.SameLine();
         ImGui.SetNextItemWidth(100f);
         if (ImGui.InputFloat("###GroundedHoldConfig", ref P.Config.GroundedHold, 0, 0, "%.2g"))
@@ -160,47 +160,47 @@ internal static unsafe class UI
             if (P.Config.GroundedHold % 0.01f != 0)
                 P.Config.GroundedHold = (float)Math.Round(P.Config.GroundedHold, 2, MidpointRounding.ToNegativeInfinity);
         }
-        ImGuiComponents.HelpMarker($"Spells which have cast times that are also targeted on the ground (mainly found in BLU) register casting as the target appears, and will cancel cast times if moving as it's confirmed. " +
-                                   $"This option forces your character to stop as the target appears for however long as to not cancel the cast pre-emptively.");
+        ImGuiComponents.HelpMarker(TcLoc.T($"Spells which have cast times that are also targeted on the ground (mainly found in BLU) register casting as the target appears, and will cancel cast times if moving as it's confirmed. " +
+                                   $"This option forces your character to stop as the target appears for however long as to not cancel the cast pre-emptively."));
         ImGuiGroup.EndGroupBox();
         #endregion
 
         #region Overlay
-        ImGui.TextColored(ImGui.ColorConvertU32ToFloat4(0xFFFFDCEB), $"Overlay");
-        ImGuiEx.RadioButtonBool("Image-based", "Vector-based", ref C.UseImguiOverlay, true, inverted: true);
+        ImGui.TextColored(ImGui.ColorConvertU32ToFloat4(0xFFFFDCEB), TcLoc.T($"Overlay"));
+        ImGuiEx.RadioButtonBool(TcLoc.L("Image-based"), TcLoc.L("Vector-based"), ref C.UseImguiOverlay, true, inverted: true);
         ImGuiGroup.BeginGroupBox();
-        ImGuiEx.Text($"Display Overlay");
-        ImGuiComponents.HelpMarker("Choose when to display the Orbwalker overlay when enabled.");
-        Spacing(true); ImGui.Checkbox($"In Combat", ref C.DisplayBattle);
-        Spacing(true); ImGui.Checkbox($"In Duty", ref C.DisplayDuty);
-        Spacing(true); ImGui.Checkbox($"Always", ref C.DisplayAlways);
+        ImGuiEx.Text(TcLoc.T($"Display Overlay"));
+        ImGuiComponents.HelpMarker(TcLoc.T("Choose when to display the Orbwalker overlay when enabled."));
+        Spacing(true); ImGui.Checkbox(TcLoc.L($"In Combat"), ref C.DisplayBattle);
+        Spacing(true); ImGui.Checkbox(TcLoc.L($"In Duty"), ref C.DisplayDuty);
+        Spacing(true); ImGui.Checkbox(TcLoc.L($"Always"), ref C.DisplayAlways);
         Spacing(true);
         ImGui.SetNextItemWidth(100f);
-        ImGui.SliderFloat($"Overlay scale", ref C.SizeMod.ValidateRange(0.5f, 40f), 0.5f, 4f);
+        ImGui.SliderFloat(TcLoc.L($"Overlay scale"), ref C.SizeMod.ValidateRange(0.5f, 40f), 0.5f, 4f);
         Spacing();
         if(C.UseImguiOverlay)
         {
-            ImGui.Checkbox($"Vertical layout", ref C.DisplayVertical);
+            ImGui.Checkbox(TcLoc.L($"Vertical layout"), ref C.DisplayVertical);
         }
         else
         {
             var b = false;
             ImGui.BeginDisabled();
-            ImGui.Checkbox("Vertical layout", ref b);
+            ImGui.Checkbox(TcLoc.L("Vertical layout"), ref b);
             ImGui.EndDisabled();
         }
-        ImGuiComponents.HelpMarker("Display buttons vertically instead of horizontally. Only available with vector-based overlay.");
+        ImGuiComponents.HelpMarker(TcLoc.T("Display buttons vertically instead of horizontally. Only available with vector-based overlay."));
         ImGuiGroup.EndGroupBox();
         #endregion
     }
     static void Jobs()
     {
-        ImGui.TextColored(ImGui.ColorConvertU32ToFloat4(0xFFFFDCEB), $"Jobs");
-        ImGuiComponents.HelpMarker("Select the jobs you wish to use Orbwalker's movement locking features on. Not all jobs have cast times, but if you have the extra features enabled for the general actions it will apply to those jobs.");
+        ImGui.TextColored(ImGui.ColorConvertU32ToFloat4(0xFFFFDCEB), TcLoc.T($"Jobs"));
+        ImGuiComponents.HelpMarker(TcLoc.T("Select the jobs you wish to use Orbwalker's movement locking features on. Not all jobs have cast times, but if you have the extra features enabled for the general actions it will apply to those jobs."));
         ImGuiGroup.BeginGroupBox();
-        ImGuiEx.TextV("Toggle:");
+        ImGuiEx.TextV(TcLoc.T("Toggle:"));
         ImGui.SameLine();
-        if (ImGui.Button("All"))
+        if (ImGui.Button(TcLoc.L("All")))
         {
             var jobs = Enum.GetValues<Job>().Where(x => x != Job.ADV);
             var b = jobs.All(x => C.EnabledJobs.TryGetValue(x, out var v) && v);
@@ -211,7 +211,7 @@ internal static unsafe class UI
         }
 
         ImGui.SameLine();
-        if (ImGui.Button($"Casters"))
+        if (ImGui.Button(TcLoc.L($"Casters")))
         {
             var b = Data.CastingJobs.All(x => C.EnabledJobs.TryGetValue(x, out var v) && v);
             foreach (var x in Data.CastingJobs)
@@ -221,7 +221,7 @@ internal static unsafe class UI
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("DoH"))
+        if (ImGui.Button(TcLoc.L("DoH")))
         {
             var b = Data.HandJobs.All(x => C.EnabledJobs.TryGetValue(x, out var v) && v);
             foreach (var x in Data.HandJobs)
@@ -231,7 +231,7 @@ internal static unsafe class UI
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("DoL"))
+        if (ImGui.Button(TcLoc.L("DoL")))
         {
             var b = Data.LandJobs.All(x => C.EnabledJobs.TryGetValue(x, out var v) && v);
             foreach (var x in Data.LandJobs)
@@ -244,7 +244,7 @@ internal static unsafe class UI
         {
             ImGui.SameLine();
             var val = C.EnabledJobs.SafeSelect(Player.Job);
-            if(ImGui.Checkbox($"Current: {Player.Job}", ref val))
+            if(ImGui.Checkbox(TcLoc.L($"Current: {Player.Job}"), ref val))
             {
                 C.EnabledJobs[Player.Job] = val;
             }
@@ -359,36 +359,36 @@ internal static unsafe class UI
     static void Extras()
     {
         #region Job Specific Actions
-        ImGui.TextColored(ImGui.ColorConvertU32ToFloat4(0xFFFFDCEB), $"Job-specific Actions");
-        ImGuiComponents.HelpMarker($"Actions that are not technically casts but can be interrupted or stopped early due to movement of any kind.");
+        ImGui.TextColored(ImGui.ColorConvertU32ToFloat4(0xFFFFDCEB), TcLoc.T($"Job-specific Actions"));
+        ImGuiComponents.HelpMarker(TcLoc.T($"Actions that are not technically casts but can be interrupted or stopped early due to movement of any kind."));
         ImGuiGroup.BeginGroupBox();
-        ImGuiEx.Text($"Block movement when these actions are active:");
+        ImGuiEx.Text(TcLoc.T($"Block movement when these actions are active:"));
         ImGui.Separator();
-        ImGuiEx.Spacing(); ImGui.Checkbox("Passage of Arms (PLD)", ref C.PreventPassage);
-        ImGuiEx.Spacing(); ImGui.Checkbox("Flamethrower (MCH)", ref C.PreventFlame);
-        ImGuiEx.Spacing(); ImGui.Checkbox("Meditate (SAM)", ref C.PreventMeditate);
-        ImGuiEx.Spacing(); ImGui.Checkbox("Improvisation (DNC)", ref C.PreventImprov);
-        ImGuiEx.Spacing(); ImGui.Checkbox("Phantom Flurry (BLU)", ref C.PreventPhantom);
+        ImGuiEx.Spacing(); ImGui.Checkbox(TcLoc.L("Passage of Arms (PLD)"), ref C.PreventPassage);
+        ImGuiEx.Spacing(); ImGui.Checkbox(TcLoc.L("Flamethrower (MCH)"), ref C.PreventFlame);
+        ImGuiEx.Spacing(); ImGui.Checkbox(TcLoc.L("Meditate (SAM)"), ref C.PreventMeditate);
+        ImGuiEx.Spacing(); ImGui.Checkbox(TcLoc.L("Improvisation (DNC)"), ref C.PreventImprov);
+        ImGuiEx.Spacing(); ImGui.Checkbox(TcLoc.L("Phantom Flurry (BLU)"), ref C.PreventPhantom);
         ImGuiEx.Spacing();
         ImGuiGroup.EndGroupBox();
         #endregion
 
         #region Miscellaneous Casts
-        ImGui.TextColored(ImGui.ColorConvertU32ToFloat4(0xFFFFDCEB), $"Miscellaneous Casts");
+        ImGui.TextColored(ImGui.ColorConvertU32ToFloat4(0xFFFFDCEB), TcLoc.T($"Miscellaneous Casts"));
         ImGuiGroup.BeginGroupBox();
-        ImGuiEx.Text($"Block movement when these actions are being casted:");
+        ImGuiEx.Text(TcLoc.T($"Block movement when these actions are being casted:"));
         ImGui.Separator();
-        ImGuiEx.Spacing(); ImGui.Checkbox("Teleport", ref C.BlockTP);
-        ImGuiEx.Spacing(); ImGui.Checkbox("Return", ref C.BlockReturn);
+        ImGuiEx.Spacing(); ImGui.Checkbox(TcLoc.L("Teleport"), ref C.BlockTP);
+        ImGuiEx.Spacing(); ImGui.Checkbox(TcLoc.L("Return"), ref C.BlockReturn);
         ImGuiEx.Spacing();
         ImGuiGroup.EndGroupBox();
         #endregion
 
         #region PvP
-        ImGui.TextColored(ImGui.ColorConvertU32ToFloat4(0xFFFFDCEB), $"PvP");
+        ImGui.TextColored(ImGui.ColorConvertU32ToFloat4(0xFFFFDCEB), TcLoc.T($"PvP"));
         ImGuiGroup.BeginGroupBox();
-        ImGuiEx.Spacing(); ImGui.Checkbox($"Enable PvP Orbwalking", ref C.PVP);
-        ImGuiComponents.HelpMarker("Allows use when in PvP game modes such as Frontlines and Crystaline Conflict.\n\nThis is considered an unfair advantage over other players so use at your own risk (and conscious).");
+        ImGuiEx.Spacing(); ImGui.Checkbox(TcLoc.L($"Enable PvP Orbwalking"), ref C.PVP);
+        ImGuiComponents.HelpMarker(TcLoc.T("Allows use when in PvP game modes such as Frontlines and Crystaline Conflict.\n\nThis is considered an unfair advantage over other players so use at your own risk (and conscious)."));
         ImGuiEx.Spacing();
         ImGuiGroup.EndGroupBox();
         #endregion
@@ -402,7 +402,7 @@ internal static unsafe class UI
             // was spell before, fixed
             ImGuiEx.Text($"{ActionManager.Instance()->GetActionStatus(ActionType.Action, 16541, Svc.Targets.Target.Struct()->EntityId, outOptExtraInfo: addInfo)} / {*addInfo}");
         }
-        ImGuiEx.Text($"GCD: {Util.GCD}\nRCorGRD:{Util.GetRCorGDC()}");
+        ImGuiEx.Text(TcLoc.T($"GCD: {Util.GCD}\nRCorGRD:{Util.GetRCorGDC()}"));
     }
 
     static string KeyInputActive = null;
@@ -425,7 +425,7 @@ internal static unsafe class UI
         {
             if (text == KeyInputActive)
             {
-                ImGuiEx.Text(ImGuiColors.DalamudYellow, $"Now press new key...");
+                ImGuiEx.Text(ImGuiColors.DalamudYellow, TcLoc.T($"Now press new key..."));
                 foreach (var x in Enum.GetValues<Keys>())
                 {
                     if (IsKeyPressed((int)x))
@@ -439,11 +439,11 @@ internal static unsafe class UI
             }
             else
             {
-                if (ImGui.Selectable("Auto-detect new key", false, ImGuiSelectableFlags.DontClosePopups))
+                if (ImGui.Selectable(TcLoc.L("Auto-detect new key"), false, ImGuiSelectableFlags.DontClosePopups))
                 {
                     KeyInputActive = text;
                 }
-                ImGuiEx.Text($"Select key manually:");
+                ImGuiEx.Text(TcLoc.T($"Select key manually:"));
                 ImGuiEx.SetNextItemFullWidth();
                 ImGuiEx.EnumCombo("##selkeyman", ref key);
             }
@@ -481,7 +481,7 @@ internal static unsafe class UI
         {
             if (text == KeyInputActive)
             {
-                ImGuiEx.Text(ImGuiColors.DalamudYellow, $"Now press new key...");
+                ImGuiEx.Text(ImGuiColors.DalamudYellow, TcLoc.T($"Now press new key..."));
                 foreach (var x in GamePad.ControllerButtons)
                 {
                     if (GamePad.IsButtonPressed(x.Key))
@@ -495,11 +495,11 @@ internal static unsafe class UI
             }
             else
             {
-                if (ImGui.Selectable("Auto-detect new key", false, ImGuiSelectableFlags.DontClosePopups))
+                if (ImGui.Selectable(TcLoc.L("Auto-detect new key"), false, ImGuiSelectableFlags.DontClosePopups))
                 {
                     KeyInputActive = text;
                 }
-                ImGuiEx.Text($"Select key manually:");
+                ImGuiEx.Text(TcLoc.T($"Select key manually:"));
                 ImGuiEx.SetNextItemFullWidth();
                 if (ImGui.BeginCombo("##selkeyman", GamePad.ControllerButtons[key]))
                 {
