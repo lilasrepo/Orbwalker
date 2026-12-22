@@ -156,6 +156,7 @@ internal unsafe class Memory : IDisposable
     {
         DisableHooks();
         DisableMouseAutoMoveHook();
+        MouseAutoMoveHook?.Dispose(); // porting-note(TC): upstream only disables it, which leaks the hook on unload
         InputData_IsInputIdDownHook.Dispose();
         InputData_IsInputIdPressedHook.Dispose();
         InputData_IsInputIdHeldHook.Dispose();

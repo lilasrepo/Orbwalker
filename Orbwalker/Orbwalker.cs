@@ -27,7 +27,7 @@ public unsafe class Orbwalker : IDalamudPlugin
     private bool WasCancelled;
 
     public Orbwalker(IDalamudPluginInterface pluginInterface)
-    {
+    { TcMenu.Init(pluginInterface);
         P = this;
         ECommonsMain.Init(pluginInterface, this, Module.DalamudReflector);
         PunishLibMain.Init(pluginInterface, Name, null, PunishOption.DefaultKoFi);

@@ -1,0 +1,16 @@
+{
+  "project": "Orbwalker",
+  "hook": {
+    "file": "Orbwalker/Orbwalker.cs",
+    "after": "public Orbwalker(IDalamudPluginInterface pluginInterface)\n    {",
+    "expr": "pluginInterface"
+  },
+  "Punchline": {
+    "en": "S P A C E G L I D I N G",
+    "zh": "滑 步 施 法"
+  },
+  "Description": {
+    "en": "Locks player movement while casting and allows for maximum caster uptime during the course of a fight.",
+    "zh": "詠唱時鎖定角色移動，讓施法職業在戰鬥中保持最高的輸出時間。"
+  }
+}
