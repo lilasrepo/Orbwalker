@@ -9,7 +9,7 @@ internal static class TcMenu
     // property, English fallback, zh-TW
     private static readonly string[][] Texts =
     {
-        new[] { "Punchline", "S P A C E G L I D I N G", "滑 步 施 法" },
+        new[] { "Punchline", "S P A C E G L I D I N G", "詠唱時鎖住移動，避免中斷施法。" },
         new[] { "Description", "Locks player movement while casting and allows for maximum caster uptime during the course of a fight.", "詠唱時鎖定角色移動，讓施法職業在戰鬥中保持最高的輸出時間。" },
     };
 
