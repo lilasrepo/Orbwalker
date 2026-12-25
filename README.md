@@ -1,54 +1,44 @@
-# Orbwalker（繁中移植版 · TC13） / Traditional-Chinese Port
+# Orbwalker（繁中服移植版）
 
-> S P A C E　G L I D I N G（讀條中也能走位）。<br>
-> S P A C E G L I D I N G.
+詠唱時鎖定角色移動，讓施法職業不會因為太早移動而中斷，並在可以滑步的時間點放開。
 
-**繁體中文**：這是 **[Orbwalker](https://github.com/PunishXIV/Orbwalker)** 的繁體中文客戶端移植版，對應 **FFXIV 7.20 / yanmucorp Dalamud API13（.NET 9）**。本專案僅做相容性移植，**非官方、非原作維護**；所有原始功能與設計著作權歸原作者 **кайт машина (Puni.sh)**。
+這是 [PunishXIV/Orbwalker](https://github.com/PunishXIV/Orbwalker) 的非官方移植版，供繁體中文版 FFXIV 使用。所有插件的安裝方式和說明請看[插件總覽](https://github.com/lilasrepo/DalamudPlugins#readme)。
 
-**English**: A Traditional-Chinese-client port of **[Orbwalker](https://github.com/PunishXIV/Orbwalker)** targeting **FFXIV 7.20 / yanmucorp Dalamud API13 (.NET 9)**. Compatibility port only — **unofficial and not maintained by the original author**. All original work © **кайт машина (Puni.sh)**.
+## 功能
+
+- 詠唱期間自動鎖定移動，能滑步時自動放開
+- 可設定緊急移動的按鍵
+
+## 安裝
+
+1. 在遊戲內輸入 `/xlsettings`，切到「實驗性功能」分頁。
+2. 在「自訂插件存放庫」貼上下面的網址，按 **+**，再儲存。
+
+   ```
+   https://raw.githubusercontent.com/lilasrepo/DalamudPlugins/main/pluginmaster.json
+   ```
+
+3. 輸入 `/xlplugins`，搜尋 **Orbwalker** 並安裝。
+
+## 使用方式
+
+輸入 `/orbwalker` 開啟設定並啟用。
+
+| 指令 | 說明 |
+|---|---|
+| `/orbwalker` | 開啟設定 |
+
+## 問題回報
+
+請到 [DalamudPlugins 的 Issues](https://github.com/lilasrepo/DalamudPlugins/issues) 回報，**不要回報給原作者**。
+
+## 原作者與授權
+
+- 原作者：kawaii、NightmareXIV、Wah
+- 原始 repo：[PunishXIV/Orbwalker](https://github.com/PunishXIV/Orbwalker)
+- 授權依原始 repo 為準，著作權屬於原作者。
+- 使用第三方插件可能違反遊戲規範，請自行評估並承擔風險。
 
 ---
 
-## 這是什麼 / About
-
-在施法讀條期間鎖定角色位移，讓施法者在戰鬥中達到最大輸出時間（uptime）。
-
-Locks player movement while casting, maximising caster uptime throughout a fight.
-
-## 安裝 / Installation
-
-**繁體中文**
-1. 使用 **XIVTCLauncher** 啟動繁體中文客戶端。
-2. 遊戲內輸入 `/xlsettings` → 切到 **Experimental** 分頁 → **Custom Plugin Repositories（自訂插件庫）**。
-3. 貼上下列網址並按 **+** 儲存：
-   ```
-   https://raw.githubusercontent.com/lilasrepo/DalamudPlugins/main/pluginmaster.json
-   ```
-4. 輸入 `/xlplugins`，搜尋 **Orbwalker (TC13)** → 安裝 → 啟用。
-
-**English**
-1. Launch the Traditional-Chinese client with **XIVTCLauncher**.
-2. In-game, type `/xlsettings` → **Experimental** tab → **Custom Plugin Repositories**.
-3. Add this URL and save with **+**:
-   ```
-   https://raw.githubusercontent.com/lilasrepo/DalamudPlugins/main/pluginmaster.json
-   ```
-4. Type `/xlplugins`, search **Orbwalker (TC13)** → Install → Enable.
-
-## 對應版本 / Compatibility
-
-| 項目 / Item | 版本 / Version |
-|---|---|
-| 遊戲 / Game | FFXIV 7.20（繁中客戶端 / TC client） |
-| Dalamud | yanmucorp API13（.NET 9） |
-| 移植自上游 / Ported from upstream | v1.0.1.10 |
-
-## 原作與授權 / Credits & License
-
-本專案 fork 自 **[PunishXIV/Orbwalker](https://github.com/PunishXIV/Orbwalker)**，授權沿用上游；所有原始功能著作權歸 **кайт машина (Puni.sh)**。<br>
-Forked from **[PunishXIV/Orbwalker](https://github.com/PunishXIV/Orbwalker)**. License follows upstream; all original work © **кайт машина (Puni.sh)**.
-
-## 免責聲明 / Disclaimer
-
-第三方插件，使用風險自負。**移植相關問題請回報到本 repo 的 Issues，請勿打擾上游原作者。**<br>
-Third-party plugin — use at your own risk. **For port-specific issues please open an Issue here; do not contact the upstream author.**
+**English**: Unofficial port of [PunishXIV/Orbwalker](https://github.com/PunishXIV/Orbwalker) for the Traditional Chinese FFXIV client. All original work belongs to its authors. Please report problems with this port [here](https://github.com/lilasrepo/DalamudPlugins/issues), not to the original authors.
